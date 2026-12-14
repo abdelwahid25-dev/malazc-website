@@ -174,6 +174,22 @@ export const employees: Employee[] = [
     phone: "+966 581117181",
   },
   {
+    id: "emp-012",
+    slug: "moatasem",
+    avatarGender: "male",
+    name: { en: "Moatasem Mohamed Alhassan", ar: "معتصم محمد الحسن" },
+    position: { en: "General Manager", ar: "المدير العام" },
+    departmentId: "executive",
+    level: "leadership",
+    managerId: "emp-001",
+    image: null,
+    description: {
+      en: "Oversees the company's day-to-day management, coordinates between departments, and ensures strategic goals are delivered with quality and efficiency.",
+      ar: "يشرف على الإدارة اليومية للشركة، وينسق بين الإدارات، ويضمن تحقيق الأهداف الاستراتيجية بجودة وكفاءة.",
+    },
+    email: "moatasemm.alhassan@malazc.com",
+  },
+  {
     id: "emp-002",
     slug: "yahya",
     avatarGender: "male",
@@ -181,7 +197,7 @@ export const employees: Employee[] = [
     position: { en: "Sales Supervisor", ar: "مشرف مبيعات" },
     departmentId: "sales",
     level: "head",
-    managerId: "emp-001",
+    managerId: "emp-012",
     image: employeeImages.yahiaShkri,
     description: {
       en: "Develops client relationships, identifies new business opportunities, and leads sales activities to support sustainable company growth.",
@@ -198,7 +214,7 @@ export const employees: Employee[] = [
     position: { en: "Procurement Manager", ar: "مشرف مشتريات" },
     departmentId: "procurement",
     level: "head",
-    managerId: "emp-001",
+    managerId: "emp-012",
     image: employeeImages.basharMohammed,
     description: {
       en: "Manages sourcing, supplier relationships, purchasing processes, and cost-effective procurement to support smooth operations.",
@@ -215,7 +231,7 @@ export const employees: Employee[] = [
     position: { en: "Operation Supervisor", ar: "مسؤول التشغيل" },
     departmentId: "operations",
     level: "head",
-    managerId: "emp-001",
+    managerId: "emp-012",
     image: employeeImages.abdulHafeez,
     description: {
       en: "Oversees daily logistics operations, coordinates service delivery, and maintains operational quality, safety, and efficiency.",
@@ -232,7 +248,7 @@ export const employees: Employee[] = [
     position: { en: "Finance Supervisor", ar: "مشرف المالية" },
     departmentId: "finance",
     level: "head",
-    managerId: "emp-001",
+    managerId: "emp-012",
     image: employeeImages.farisAbualama,
     description: {
       en: "Leads financial planning, reporting, budgeting, and internal controls to support sound decisions and long-term financial stability.",
@@ -249,7 +265,7 @@ export const employees: Employee[] = [
     position: { en: "Legal & Administrative Affairs Manager", ar: "مديرة الشؤون القانونية والإدارية" },
     departmentId: "legal-administrative",
     level: "head",
-    managerId: "emp-001",
+    managerId: "emp-012",
     image: employeeImages.fatimaIbrahim,
     description: {
       en: "Oversees legal compliance, administrative operations, policies, and governance to ensure the company operates with clarity and accountability.",
@@ -282,7 +298,7 @@ export const employees: Employee[] = [
     position: { en: "IT Solutions Manager", ar: "مدير حلول تقنية المعلومات" },
     departmentId: "technology",
     level: "head",
-    managerId: "emp-001",
+    managerId: "emp-012",
     image: employeeImages.abdelwahidOsman,
     description: {
       en: "Leads the planning and delivery of technology solutions, maintains core systems, and ensures reliable technical support for the company and its clients.",
@@ -313,7 +329,7 @@ export const employees: Employee[] = [
     position: { en: "Marketing Manager", ar: "مسؤول قسم التسويق" },
     departmentId: "marketing",
     level: "head",
-    managerId: "emp-001",
+    managerId: "emp-012",
     image: null,
     description: {
       en: "Leads marketing strategy and brand promotion, and coordinates campaigns to strengthen the company's presence with clients and partners.",

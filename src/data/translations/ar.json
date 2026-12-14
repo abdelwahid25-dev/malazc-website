@@ -93,6 +93,8 @@
   "phoneNumbers": "+966 58 111 7181",
   "emailTitle": "البريد الإلكتروني",
   "email": "info@malazc.com",
+  "whatsappPageTitle": "تواصل معنا عبر واتساب",
+  "whatsappPageDesc": "اضغط على الزر لبدء المحادثة مع فريقنا.",
   "whatsappText": "تواصل عبر واتساب",
   "formSending": "جاري الإرسال...",
   "formSuccessTitle": "تم إرسال الرسالة!",
