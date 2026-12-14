@@ -93,6 +93,8 @@
   "phoneNumbers": "+966 58 111 7181",
   "emailTitle": "Email",
   "email": "info@malazc.com",
+  "whatsappPageTitle": "Chat with us on WhatsApp",
+  "whatsappPageDesc": "Tap the button to start a conversation with our team.",
   "whatsappText": "Chat on WhatsApp",
   "formSending": "Sending...",
   "formSuccessTitle": "Message Sent!",

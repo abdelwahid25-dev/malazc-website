@@ -15,6 +15,7 @@ import Organization from "./pages/Organization";
 import Media from "./pages/Media";
 import DivisionPage from "./pages/DivisionPage";
 import BusinessCard from "./pages/BusinessCard";
+import WhatsAppContact from "./pages/WhatsAppContact";
 import { Truck, Laptop, HardHat, TrendingUp } from "lucide-react";
 
 export default function App() {
@@ -25,6 +26,8 @@ export default function App() {
           <ScrollToTop />
           <Routes>
             <Route path="/business-card/:slug" element={<BusinessCard />} />
+            {/* Campaign landing page: intentionally not linked from the site */}
+            <Route path="/contact/whatsapp" element={<WhatsAppContact />} />
             <Route
               path="*"
               element={

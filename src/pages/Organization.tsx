@@ -23,10 +23,6 @@ export default function Organization() {
   const [filter, setFilter] = useState<Filter>("all");
 
   const ceo = useMemo(() => employees.find((e) => e.managerId === null), []);
-  const directReports = useMemo(
-    () => employees.filter((e) => e.managerId === ceo?.id),
-    [ceo],
-  );
 
   // Department members excluding leadership (leaders are shown in the top tier).
   const deptMembers = (id: DepartmentId) =>
@@ -79,39 +75,7 @@ export default function Organization() {
 
           {ceo && (
             <div className="flex flex-col items-center">
-              <div className="w-full max-w-xs">
-                <EmployeeCard employee={ceo} onSelect={setSelected} emphasized />
-              </div>
-
-              {directReports.length > 0 && (
-                <>
-                  <div className={`h-8 w-px ${connector}`} />
-                  <div className="relative flex w-full flex-col items-center gap-6 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-8">
-                    <div
-                      aria-hidden="true"
-                      className={`pointer-events-none absolute inset-x-[20%] top-0 hidden h-px sm:block ${connector}`}
-                    />
-                    {directReports.map((report) => (
-                      <div
-                        key={report.id}
-                        className="relative flex flex-col items-center"
-                      >
-                        <div
-                          aria-hidden="true"
-                          className={`hidden h-6 w-px sm:block ${connector}`}
-                        />
-                        <div className="w-full max-w-xs sm:w-72">
-                          <EmployeeCard
-                            employee={report}
-                            onSelect={setSelected}
-                            emphasized
-                          />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </>
-              )}
+              <LeadershipBranch employee={ceo} onSelect={setSelected} />
             </div>
           )}
         </div>
@@ -222,6 +186,48 @@ export default function Organization() {
     </div>
   );
 }
+
+const LeadershipBranch: React.FC<{
+  employee: Employee;
+  onSelect: (employee: Employee) => void;
+}> = ({ employee, onSelect }) => {
+  const reports = employees.filter(
+    (e) => e.managerId === employee.id && e.level !== "member",
+  );
+
+  return (
+    <div className="flex w-full flex-col items-center">
+      <div className="w-full max-w-xs sm:w-72">
+        <EmployeeCard employee={employee} onSelect={onSelect} emphasized />
+      </div>
+      {reports.length > 0 && (
+        <>
+          <div aria-hidden="true" className={`h-8 w-px ${connector}`} />
+          <div className="relative flex w-full flex-col items-center gap-6 sm:flex-row sm:flex-wrap sm:items-start sm:justify-center sm:gap-8">
+            {reports.length > 1 && (
+              <div
+                aria-hidden="true"
+                className={`pointer-events-none absolute inset-x-[20%] top-0 hidden h-px sm:block ${connector}`}
+              />
+            )}
+            {reports.map((report) => (
+              <div key={report.id} className={report.level === "leadership" ? "w-full" : "w-full max-w-xs sm:w-72"}>
+                {reports.length > 1 && (
+                  <div aria-hidden="true" className={`mx-auto hidden h-6 w-px sm:block ${connector}`} />
+                )}
+                {report.level === "leadership" ? (
+                  <LeadershipBranch employee={report} onSelect={onSelect} />
+                ) : (
+                  <EmployeeCard employee={report} onSelect={onSelect} emphasized />
+                )}
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
+};
 
 const FilterPill: React.FC<{
   active: boolean;
