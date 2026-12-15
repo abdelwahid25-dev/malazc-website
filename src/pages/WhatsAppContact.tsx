@@ -1,5 +1,6 @@
 import React from "react";
-import { MessageCircle } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
+import { Globe, MessageCircle } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 
 // Campaign number, separate from the main company number in the translations.
@@ -10,17 +11,19 @@ const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER.replace(/\D/g, "")}`;
 export default function WhatsAppContact() {
   const { t, language, setLanguage } = useLanguage();
   const nextLanguage = language === "ar" ? "en" : "ar";
+  const { pathname } = useLocation();
 
   React.useEffect(() => {
     document.title = `${t("whatsappText")} | ${t("companyName")}`;
 
-    // Keep the campaign page out of search results.
+    // Keep only the campaign URL out of search results; /contact is the public page.
+    if (pathname !== "/contact/whatsapp") return;
     const robots = document.createElement("meta");
     robots.name = "robots";
     robots.content = "noindex, nofollow";
     document.head.appendChild(robots);
     return () => robots.remove();
-  }, [t]);
+  }, [t, pathname]);
 
   return (
     <main className="flex min-h-dvh flex-col items-center justify-center bg-slate-950 px-5 py-12 text-center text-white">
@@ -51,10 +54,18 @@ export default function WhatsAppContact() {
         {WHATSAPP_NUMBER}
       </p>
 
+      <Link
+        to="/"
+        className="mt-6 flex w-full max-w-sm items-center justify-center gap-3 rounded-2xl border-2 border-slate-600 px-6 py-4 text-lg font-extrabold text-white transition-colors hover:border-white hover:bg-white/10 active:scale-95"
+      >
+        <Globe className="h-6 w-6" />
+        {t("visitWebsite")}
+      </Link>
+
       <button
         type="button"
         onClick={() => setLanguage(nextLanguage)}
-        className="mt-10 rounded-md border border-slate-700 px-4 py-2 text-sm font-bold text-slate-300 hover:bg-slate-900"
+        className="mt-4 rounded-md border border-slate-700 px-4 py-2 text-sm font-bold text-slate-300 hover:bg-slate-900"
       >
         {t(nextLanguage === "en" ? "switchToEnglish" : "switchToArabic")}
       </button>

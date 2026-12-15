@@ -10,7 +10,8 @@ import { Layout } from "./components/Layout";
 import { ScrollToTop } from "./components/ScrollToTop";
 import Home from "./pages/Home";
 import About from "./pages/About";
-import Contact from "./pages/Contact";
+// TEMPORARY: old contact page disabled, /contact shows the WhatsApp page for now.
+// import Contact from "./pages/Contact";
 import Organization from "./pages/Organization";
 import Media from "./pages/Media";
 import DivisionPage from "./pages/DivisionPage";
@@ -26,7 +27,8 @@ export default function App() {
           <ScrollToTop />
           <Routes>
             <Route path="/business-card/:slug" element={<BusinessCard />} />
-            {/* Campaign landing page: intentionally not linked from the site */}
+            {/* TEMPORARY: /contact shows the WhatsApp page. /contact/whatsapp stays for existing campaign links. */}
+            <Route path="/contact" element={<WhatsAppContact />} />
             <Route path="/contact/whatsapp" element={<WhatsAppContact />} />
             <Route
               path="*"
@@ -75,7 +77,9 @@ export default function App() {
                   />
                 }
               />
+              {/* TEMPORARY: old contact page, restore by re-enabling this route and the import above
               <Route path="/contact" element={<Contact />} />
+              */}
               <Route path="/organization" element={<Organization />} />
               <Route path="/media" element={<Media />} />
                   </Routes>
